@@ -1,0 +1,56 @@
+@model MiniHelpdesk.Web.Models.Ticket
+@{
+    ViewData["Title"] = $"Zgłoszenie #{Model.Id}";
+    var isClosed = Model.Status == MiniHelpdesk.Web.Models.TicketStatus.Closed;
+}
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1>@Model.Title</h1>
+        <span class="badge fs-6 @(isClosed ? "bg-secondary" : "bg-success")">@Model.Status</span>
+        <small class="text-muted ms-2">Utworzono: @Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</small>
+    </div>
+    <div class="d-flex gap-2">
+        @if (!isClosed)
+        {
+            <form asp-action="Close" asp-route-id="@Model.Id" method="post"
+                  onsubmit="return confirm('Zamknąć to zgłoszenie?')">
+                <button type="submit" class="btn btn-warning">Zamknij zgłoszenie</button>
+            </form>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary">Powrót</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.Description))
+{
+    <div class="card mb-4">
+        <div class="card-header">Opis</div>
+        <div class="card-body">
+            <p class="mb-0">@Model.Description</p>
+        </div>
+    </div>
+}
+
+<h4 class="mt-4">Komentarze (@Model.Comments.Count)</h4>
+<hr />
+
+@if (!Model.Comments.Any())
+{
+    <p class="text-muted">Brak komentarzy.</p>
+}
+else
+{
+    @foreach (var comment in Model.Comments)
+    {
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between">
+                <strong>@comment.Author</strong>
+                <small class="text-muted">@comment.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</small>
+            </div>
+            <div class="card-body">
+                <p class="mb-0">@comment.Content</p>
+            </div>
+        </div>
+    }
+}

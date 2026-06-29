@@ -1,0 +1,37 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# SQLite database files (created at runtime)
+*.db
+*.db-shm
+*.db-wal
+
+# ASP.NET Core secrets / config
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

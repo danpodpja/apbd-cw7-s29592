@@ -1,0 +1,49 @@
+@model MiniHelpdesk.Web.ViewModels.CreateTicketViewModel
+@{
+    ViewData["Title"] = "Nowe zgłoszenie";
+}
+
+<h1>Nowe zgłoszenie</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <h5 class="mt-2">Zgłoszenie</h5>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label fw-bold">Tytuł *</label>
+                <input asp-for="Title" class="form-control" placeholder="Krótki opis problemu" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Opis (opcjonalnie)</label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Szczegółowy opis..."></textarea>
+            </div>
+
+            <h5 class="mt-4">Pierwszy komentarz</h5>
+            <div class="mb-3">
+                <label asp-for="CommentAuthor" class="form-label fw-bold">Autor *</label>
+                <input asp-for="CommentAuthor" class="form-control" placeholder="Twoje imię" />
+                <span asp-validation-for="CommentAuthor" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="CommentContent" class="form-label fw-bold">Treść komentarza *</label>
+                <textarea asp-for="CommentContent" class="form-control" rows="4" placeholder="Opisz problem szczegółowo..."></textarea>
+                <span asp-validation-for="CommentContent" class="text-danger small"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Utwórz zgłoszenie</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Anuluj</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

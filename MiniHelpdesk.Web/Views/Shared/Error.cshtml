@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Błąd";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h2>Wystąpił błąd</h2>
+        <p>Przepraszamy, coś poszło nie tak. Spróbuj ponownie później.</p>
+        @if (ViewData["RequestId"] != null)
+        {
+            <small class="text-muted">Request ID: @ViewData["RequestId"]</small>
+        }
+    </div>
+    <a class="btn btn-primary" asp-controller="Tickets" asp-action="Index">Powrót do listy zgłoszeń</a>
+</div>
